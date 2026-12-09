@@ -1,0 +1,24 @@
+[project]
+name = "p3-webapp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml",
+    "fastapi",
+    "uvicorn",
+    "rdkit",
+    "torch==2.5.1",
+    "torch-geometric==2.6.1",
+    "gudhi==3.13.0",
+    "networkx",
+    "numpy",
+    "pandas",
+]
+
+[tool.setuptools.packages.find]
+include = ["server*"]
+namespaces = false
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

@@ -1,0 +1,20 @@
+# Environment
+/.venv/
+
+# Cache
+__pycache__/
+/.ruff_cache/
+
+# Metadata
+*.egg-info/
+
+# Configurations
+/configs/*
+!/configs/.gitkeep
+
+# Models
+/models/*
+!/models/.gitkeep
+
+# Data
+/data/
