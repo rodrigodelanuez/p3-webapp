@@ -1,11 +1,10 @@
 # Polymer Property Prediction Webapp
 
-Web application for predicting polymer properties from PSMILES strings or
-structures drawn in the browser. Currently supports glass-transition temperature (Tg) prediction.
+Web application for predicting polymer properties from PSMILES strings or structures drawn in the browser. Currently supports glass-transition temperature (Tg) prediction.
 
 Available at: **URL-PLACEHOLDER**
 
-The API is in `server/` and the web interface in `app/`. Model configuration (`configs/`) and model files (`models/`) must be provided separately.
+The API is in `server/` and the web interface in `app/`. Model configuration (`configs/`) and files (`models/`) must be provided separately.
 
 ## Setup
 
@@ -22,18 +21,30 @@ npm --prefix app run build
 
 ## Run
 
-Start the application:
+Run from the repository root, with the `p3-webapp` environment active.
+
+Restarting the tunnel creates a new temporary URL.
 
 ```bash
-uvicorn server.api:app --host 127.0.0.1 --port 17844
+nohup python -m uvicorn server.api:app --host 127.0.0.1 --port 17844 \
+  > data/api.log 2>&1 < /dev/null &
 ```
 
-In another terminal:
+Check that the application is ready:
 
 ```bash
-cloudflared tunnel --no-autoupdate --protocol http2 \
+curl --fail http://127.0.0.1:17844/health
+```
+
+Once it responds with `{"status":"ok"}`, start the tunnel:
+
+```bash
+nohup cloudflared tunnel --no-autoupdate --protocol http2 \
   --metrics 127.0.0.1:20247 \
-  --url http://127.0.0.1:17844
+  --url http://127.0.0.1:17844 \
+  > data/tunnel.log 2>&1 < /dev/null &
 ```
 
-Cloudflare prints the temporary public URL. Keep both processes running.
+Read the logs to find the public URL and check for startup errors.
+
+Both processes should keep running after the terminal closes.

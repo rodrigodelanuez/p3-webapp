@@ -17,4 +17,5 @@ __pycache__/
 !/models/.gitkeep
 
 # Data
-/data/
+/data/*
+!/data/.gitkeep
